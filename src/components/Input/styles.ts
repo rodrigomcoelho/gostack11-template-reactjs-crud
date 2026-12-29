@@ -1,8 +1,8 @@
 import styled, { css } from 'styled-components';
 
 interface IContainerProps {
-  isFocused: boolean;
-  isFilled: boolean;
+  $isFocused: boolean;
+  $isFilled: boolean;
 }
 
 export const Container = styled.div<IContainerProps>`
@@ -27,14 +27,14 @@ export const Container = styled.div<IContainerProps>`
   }
 
   ${props =>
-    props.isFocused &&
+    props.$isFocused &&
     css`
       color: #ff9000;
       border-color: #ff9000;
     `}
 
   ${props =>
-    props.isFilled &&
+    props.$isFilled &&
     css`
       color: #ff9000;
     `}

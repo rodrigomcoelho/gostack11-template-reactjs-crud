@@ -1,13 +1,13 @@
 import React from 'react';
 
-import { Switch, Route } from 'react-router-dom';
+import { Routes as RouterRoutes, Route } from 'react-router';
 
 import Dashboard from '../pages/Dashboard';
 
 const Routes: React.FC = () => (
-  <Switch>
-    <Route path="/" exact component={Dashboard} />
-  </Switch>
+  <RouterRoutes>
+    <Route path="/" element={<Dashboard />} />
+  </RouterRoutes>
 );
 
 export default Routes;

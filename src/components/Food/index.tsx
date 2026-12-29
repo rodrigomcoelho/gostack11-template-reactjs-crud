@@ -16,7 +16,7 @@ interface IFoodPlate {
 
 interface IProps {
   food: IFoodPlate;
-  handleDelete: (id: number) => {};
+  handleDelete: (id: number) => void;
   handleEditFood: (food: IFoodPlate) => void;
 }
 
@@ -38,7 +38,7 @@ const Food: React.FC<IProps> = ({
   }
 
   return (
-    <Container available={isAvailable}>
+    <Container $available={isAvailable}>
       <header>
         <img src={food.image} alt={food.name} />
       </header>
@@ -73,7 +73,11 @@ const Food: React.FC<IProps> = ({
         <div className="availability-container">
           <p>{isAvailable ? 'Disponível' : 'Indisponível'}</p>
 
-          <label htmlFor={`available-switch-${food.id}`} className="switch">
+          <label
+            htmlFor={`available-switch-${food.id}`}
+            className="switch"
+            aria-label="Disponibilidade"
+          >
             <input
               id={`available-switch-${food.id}`}
               type="checkbox"
